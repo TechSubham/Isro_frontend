@@ -170,6 +170,7 @@ function buildExportPayload(
     nowcast: {
       risk_level: condition.risk,
       class_label: condition.label,
+      subtitle: condition.subtitle,
       class_name: prediction.nowcast.class_name,
       stage1: {
         no_flare_probability: asPercent(prediction.nowcast.stage1.none),
