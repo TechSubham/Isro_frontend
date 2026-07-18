@@ -14,7 +14,10 @@ import SolarFlarePredictor from "@/components/SolarFlarePredictor";
 export default function Home() {
   return (
     <>
-      <main className="relative min-h-[100svh] w-full overflow-hidden bg-space-dark text-white">
+      <main
+        id="overview"
+        className="relative min-h-[100svh] w-full scroll-mt-8 overflow-hidden bg-space-dark text-white"
+      >
         {/* Layer 1: Space Background */}
         <StarField />
 
@@ -56,8 +59,12 @@ export default function Home() {
           </a>
         </div>
       </main>
+
+      {/* SolarFlareDashboard and SolarFlarePredictor already define their own
+          id="dashboard" / id="predict" on their root <section> — do not wrap
+          them again here, that creates duplicate ids in the DOM. */}
       <SolarFlareDashboard />
-        <SolarFlarePredictor />
+      <SolarFlarePredictor />
     </>
   );
 }
